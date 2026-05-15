@@ -1,0 +1,122 @@
+@page "/zesco-dashboard"
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold" style="color: var(--primary-blue);">ZESCO Super Admin Portal</h2>
+        <p class="text-muted">National Grid Demand-Side Management</p>
+    </div>
+    <div class="badge bg-primary p-2">Status: Grid Balanced</div>
+</div>
+
+<!-- Aggregated Metrics -->
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="dashboard-card" style="border-top: 5px solid var(--accent-blue);">
+            <div class="card-title">Total Energy Reclaimed</div>
+            <div class="card-value">14.8 <span class="card-unit">MW</span></div>
+            <p class="small text-muted mt-2">Across 124 connected commercial buildings</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="dashboard-card" style="border-top: 5px solid var(--success-green);">
+            <div class="card-title">Total Carbon Reduction</div>
+            <div class="card-value text-success">850 <span class="card-unit">Tons CO2</span></div>
+            <p class="small text-muted mt-2">Equivalent to 4,200 newly planted trees</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="dashboard-card" style="border-top: 5px solid var(--primary-blue);">
+            <div class="card-title">Economic Productivity Impact</div>
+            <div class="card-value">K2.4M <span class="card-unit">Saved</span></div>
+            <p class="small text-muted mt-2">Reduced load shedding hours for industry</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="dashboard-card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold m-0">Top Performing Commercial Partners</h4>
+                <button class="btn btn-sm btn-outline-primary">Download National Report</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Building/Organization</th>
+                            <th>Current Load (kW)</th>
+                            <th>Daily Savings (kWh)</th>
+                            <th>Efficiency Score</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><div class="fw-bold">Lusaka Financial Center</div></td>
+                            <td>450.5</td>
+                            <td>1,240.2</td>
+                            <td>
+                                <div class="progress" style="height: 10px; width: 100px;">
+                                    <div class="progress-bar bg-success" style="width: 92%"></div>
+                                </div>
+                            </td>
+                            <td><span class="badge bg-success">Optimal</span></td>
+                        </tr>
+                        <tr>
+                            <td><div class="fw-bold">Government Complex - Tower A</div></td>
+                            <td>890.2</td>
+                            <td>2,150.8</td>
+                            <td>
+                                <div class="progress" style="height: 10px; width: 100px;">
+                                    <div class="progress-bar bg-warning" style="width: 75%"></div>
+                                </div>
+                            </td>
+                            <td><span class="badge bg-warning">Review Needed</span></td>
+                        </tr>
+                        <tr>
+                            <td><div class="fw-bold">Copperbelt Tech Hub</div></td>
+                            <td>120.4</td>
+                            <td>450.2</td>
+                            <td>
+                                <div class="progress" style="height: 10px; width: 100px;">
+                                    <div class="progress-bar bg-success" style="width: 88%"></div>
+                                </div>
+                            </td>
+                            <td><span class="badge bg-success">Optimal</span></td>
+                        </tr>
+                        <tr>
+                            <td><div class="fw-bold">Manda Hill Shopping Mall</div></td>
+                            <td>1,240.0</td>
+                            <td>850.5</td>
+                            <td>
+                                <div class="progress" style="height: 10px; width: 100px;">
+                                    <div class="progress-bar bg-danger" style="width: 45%"></div>
+                                </div>
+                            </td>
+                            <td><span class="badge bg-danger">Critical Phantom Load</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4 dashboard-card bg-light">
+    <h5 class="fw-bold"><i class="bi bi-broadcast text-danger"></i> Grid Frequency Monitor (Live Simulation)</h5>
+    <p class="text-muted small">OmniSpace AIoT is currently offsetting 2.5% of peak demand in the Lusaka Central Business District.</p>
+    <div class="d-flex gap-2">
+        <div class="px-3 py-2 bg-white border rounded">
+            <div class="text-muted small">Frequency</div>
+            <div class="fw-bold">50.02 Hz</div>
+        </div>
+        <div class="px-3 py-2 bg-white border rounded">
+            <div class="text-muted small">Available Reserve</div>
+            <div class="fw-bold text-success">75.2 MW</div>
+        </div>
+    </div>
+</div>
+
+@code {
+}

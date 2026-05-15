@@ -1,0 +1,12 @@
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+out/
+dist/
+node_modules/
+.vscode/
+.idea/
+.DS_Store

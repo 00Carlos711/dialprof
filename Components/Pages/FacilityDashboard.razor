@@ -1,0 +1,132 @@
+@page "/facility-dashboard"
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold" style="color: var(--primary-blue);">Facility Management Dashboard</h2>
+    <div class="text-muted small">Location: Commercial Building A - Lusaka</div>
+</div>
+
+<!-- Real-time Energy Overview -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="dashboard-card text-center">
+            <div class="card-title">Real-time Load</div>
+            <div class="card-value">12.4 <span class="card-unit">kW</span></div>
+            <div class="small text-muted mt-2"><i class="bi bi-arrow-down text-success"></i> 15% from last hour</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dashboard-card text-center">
+            <div class="card-title">Saved Today</div>
+            <div class="card-value text-success">42.8 <span class="card-unit">kW</span></div>
+            <div class="small text-muted mt-2">Estimated K450.00 saved</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dashboard-card text-center">
+            <div class="card-title">Active Devices</div>
+            <div class="card-value">24</div>
+            <div class="small text-muted mt-2">8 auto-throttled</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="dashboard-card text-center">
+            <div class="card-title">Occupancy Rate</div>
+            <div class="card-value">62 <span class="card-unit">%</span></div>
+            <div class="small text-muted mt-2">Peak hour trending</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Room Telemetry -->
+    <div class="col-lg-8">
+        <h4 class="mb-3 fw-bold">Room Telemetry</h4>
+        <div class="room-grid">
+            @foreach (var room in rooms)
+            {
+                <div class="room-card @(room.IsOccupied ? "" : "unoccupied")">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="fw-bold m-0">@room.Name</h5>
+                        <span class="room-status @(room.IsOccupied ? "status-occupied" : "status-unoccupied")">
+                            @(room.IsOccupied ? "Occupied" : "Unoccupied")
+                        </span>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-6">
+                            <div class="text-muted small uppercase">Current Load</div>
+                            <div class="fw-bold">@room.CurrentLoad.ToString("F3") kW</div>
+                        </div>
+                        <div class="col-6 text-end">
+                            <div class="text-muted small uppercase">Saved</div>
+                            <div class="fw-bold text-success">@room.SavedLoad.ToString("F3") kW</div>
+                        </div>
+                    </div>
+                    @if (!room.IsOccupied && room.MinutesUnoccupied >= 10)
+                    {
+                        <div class="mt-2 small p-1 px-2 bg-light rounded text-muted">
+                            <i class="bi bi-clock-history"></i> Auto-off triggered (@room.MinutesUnoccupied mins idle)
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- AI Insights & Alerts -->
+    <div class="col-lg-4">
+        <h4 class="mb-3 fw-bold">AI Insights</h4>
+        <div class="ai-panel mb-4">
+            <div class="mb-3">
+                <i class="bi bi-cpu fs-4"></i> <span class="fw-bold ms-2">Smart Recommendations</span>
+            </div>
+            <ul class="list-unstyled small mb-0">
+                <li class="mb-3 border-bottom pb-2 border-white-50">
+                    <i class="bi bi-lightbulb"></i> <b>Lighting Optimization:</b> Conference room is frequently unoccupied between 12:00 - 13:00. Scheduling pre-emptive power down.
+                </li>
+                <li class="mb-3 border-bottom pb-2 border-white-50">
+                    <i class="bi bi-thermometer-half"></i> <b>AC Adjustment:</b> Room 302 AC is set to 18°C. Suggesting 23°C to save 2.4kW/day without affecting comfort.
+                </li>
+                <li>
+                    <i class="bi bi-lightning"></i> <b>Phantom Load Alert:</b> High standby power detected in IT Server Room backup units.
+                </li>
+            </ul>
+        </div>
+
+        <h4 class="mb-3 fw-bold">System Alerts</h4>
+        <div class="alert-item">
+            <div class="d-flex justify-content-between">
+                <span class="fw-bold text-danger"><i class="bi bi-exclamation-triangle-fill"></i> Hardware Malfunction</span>
+                <span class="small text-muted">2 mins ago</span>
+            </div>
+            <p class="small mb-0 mt-1">Automatic button not working in Conference Room. Please manually verify AC shutdown.</p>
+        </div>
+        <div class="alert-item" style="border-left-color: var(--accent-blue); background: #e3f2fd;">
+            <div class="d-flex justify-content-between">
+                <span class="fw-bold" style="color: var(--primary-blue);"><i class="bi bi-info-circle-fill"></i> Maintenance</span>
+                <span class="small text-muted">1 hour ago</span>
+            </div>
+            <p class="small mb-0 mt-1">Retrofit sensor firmware update scheduled for 22:00.</p>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<RoomData> rooms = new()
+    {
+        new RoomData { Name = "Conference Room", CurrentLoad = 1.200, SavedLoad = 0.010, IsOccupied = false, MinutesUnoccupied = 12 },
+        new RoomData { Name = "Main Office Area", CurrentLoad = 4.520, SavedLoad = 0.850, IsOccupied = true, MinutesUnoccupied = 0 },
+        new RoomData { Name = "IT Server Room", CurrentLoad = 2.800, SavedLoad = 0.030, IsOccupied = true, MinutesUnoccupied = 0 },
+        new RoomData { Name = "Reception", CurrentLoad = 0.450, SavedLoad = 0.120, IsOccupied = false, MinutesUnoccupied = 5 },
+        new RoomData { Name = "Executive Suite", CurrentLoad = 0.050, SavedLoad = 1.100, IsOccupied = false, MinutesUnoccupied = 45 },
+        new RoomData { Name = "Kitchen/Breakroom", CurrentLoad = 0.120, SavedLoad = 0.450, IsOccupied = false, MinutesUnoccupied = 20 }
+    };
+
+    public class RoomData
+    {
+        public string Name { get; set; } = "";
+        public double CurrentLoad { get; set; }
+        public double SavedLoad { get; set; }
+        public bool IsOccupied { get; set; }
+        public int MinutesUnoccupied { get; set; }
+    }
+}

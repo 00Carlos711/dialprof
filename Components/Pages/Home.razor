@@ -1,0 +1,48 @@
+@page "/"
+
+<div class="container py-5 text-center">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h1 class="display-4 fw-bold mb-4" style="color: var(--primary-blue);">Welcome to OmniSpace AIoT</h1>
+            <p class="lead mb-5 text-muted">
+                Addressing Zambia’s energy deficit through localized, retrofit-capable smart energy management.
+                Our platform eliminates "Phantom Loads" in commercial and public infrastructure,
+                reclaiming up to 30-50% of wasted energy.
+            </p>
+
+            <div class="row g-4 mt-2">
+                <div class="col-md-6">
+                    <div class="dashboard-card p-5 h-100">
+                        <div class="mb-3">
+                            <i class="bi bi-building fs-1" style="color: var(--accent-blue);"></i>
+                        </div>
+                        <h3>Facility Manager</h3>
+                        <p class="text-muted small mb-4">Monitor room telemetry, manage smart retrofits, and view localized energy savings for your building.</p>
+                        <a href="facility-dashboard" class="btn-pro btn-primary-pro w-100">Start as Facility Manager</a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="dashboard-card p-5 h-100">
+                        <div class="mb-3">
+                            <i class="bi bi-shield-check fs-1" style="color: var(--primary-blue);"></i>
+                        </div>
+                        <h3>ZESCO Super Admin</h3>
+                        <p class="text-muted small mb-4">Aggregate data from all participating commercial sectors to monitor national grid impact and total savings.</p>
+                        <a href="zesco-dashboard" class="btn-pro btn-secondary-pro w-100">ZESCO Admin Login</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 p-4 bg-light rounded-3 border">
+                <h5 class="fw-bold"><i class="bi bi-info-circle me-2"></i>Mission Statement</h5>
+                <p class="mb-0 text-muted small">
+                    Bridging the Energy Performance Gap in Zambia by integrating dynamic occupancy sensing
+                    and soft-turn-off IoT controls into legacy infrastructure.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+}

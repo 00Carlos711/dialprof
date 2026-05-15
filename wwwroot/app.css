@@ -1,0 +1,208 @@
+/*
+   OmniSpace AIoT - Global Stylesheet
+   Theme: Professional Blueish (Mixed Light/Dark)
+*/
+
+:root {
+    --primary-blue: #1a3a5f;      /* Deep professional blue */
+    --accent-blue: #3498db;       /* Bright accent blue */
+    --sidebar-bg: #112233;        /* Darker sidebar background */
+    --content-bg: #f4f7f9;        /* Light grey-blue for content */
+    --card-bg: #ffffff;           /* White cards */
+    --text-dark: #2c3e50;         /* Dark text for readability */
+    --text-muted: #7f8c8d;        /* Muted text */
+    --success-green: #27ae60;     /* Energy savings success */
+    --alert-red: #e74c3c;         /* Alert/Warning */
+    --transition-speed: 0.3s;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--content-bg);
+    color: var(--text-dark);
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* --- Sidebar Styles --- */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background-color: var(--sidebar-bg);
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: all var(--transition-speed);
+}
+
+.sidebar-header {
+    padding: 1.5rem;
+    background: rgba(0,0,0,0.2);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+}
+
+.nav-item {
+    padding: 0.75rem 1.5rem;
+    transition: background var(--transition-speed);
+}
+
+.nav-item:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+.nav-item a {
+    color: #bdc3c7;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+}
+
+.nav-item a:hover {
+    color: white;
+    background: rgba(255,255,255,0.05);
+}
+
+.nav-item a.active {
+    background: var(--accent-blue);
+    color: white;
+    font-weight: 600;
+}
+
+.nav-item i {
+    margin-right: 10px;
+    font-size: 1.1rem;
+}
+
+/* --- Content Area --- */
+.main-content {
+    margin-left: 250px;
+    padding: 2rem;
+    min-height: 100vh;
+}
+
+/* --- Card Styles --- */
+.dashboard-card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.dashboard-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.card-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.card-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+.card-unit {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-left: 0.25rem;
+}
+
+/* --- Room Grid --- */
+.room-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.room-card {
+    background: white;
+    border-radius: 8px;
+    padding: 1rem;
+    border-left: 5px solid var(--accent-blue);
+}
+
+.room-card.unoccupied {
+    border-left-color: var(--text-muted);
+}
+
+.room-status {
+    font-size: 0.8rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.status-occupied { background: #e1f5fe; color: #0288d1; }
+.status-unoccupied { background: #f5f5f5; color: #757575; }
+
+/* --- AI Insights & Alerts --- */
+.ai-panel {
+    background: linear-gradient(135deg, #1a3a5f 0%, #3498db 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.alert-item {
+    border-left: 4px solid var(--alert-red);
+    background: #fff5f5;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 4px;
+}
+
+/* --- Buttons --- */
+.btn-pro {
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition-speed);
+    border: none;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary-pro { background: var(--accent-blue); color: white; }
+.btn-primary-pro:hover { background: #2980b9; }
+
+.btn-secondary-pro { background: var(--primary-blue); color: white; }
+.btn-secondary-pro:hover { background: #122944; }
+
+/* --- Forms & Inputs --- */
+.form-control-pro {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* Utilities */
+.text-success { color: var(--success-green) !important; }
+.text-danger { color: var(--alert-red) !important; }
+.mt-4 { margin-top: 1.5rem; }
+.mb-4 { margin-bottom: 1.5rem; }
+
+@media (max-width: 768px) {
+    .sidebar { width: 0; left: -250px; }
+    .main-content { margin-left: 0; }
+}
